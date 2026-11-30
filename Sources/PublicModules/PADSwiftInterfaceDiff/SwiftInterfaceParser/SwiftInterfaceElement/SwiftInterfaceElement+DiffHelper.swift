@@ -127,7 +127,8 @@ extension SwiftInterfaceElement {
     }
 
     private static func listDiffDescription(propertyType: String, old: [String], new: [String]) -> [String] {
-        let old = Set(old), new = Set(new)
+        let old = Set(old)
+        let new = Set(new)
         return old.symmetricDifference(new).map { value in
             let title = new.contains(value) ? "Added" : "Removed"
             // The condition of an `#if` clause the element is declared in (see `ConditionalCompilation`)

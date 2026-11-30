@@ -30,7 +30,7 @@ runs:
         action_ref: ${{ github.action_ref }}
         final_comment_tag: ${{ inputs.comment_tag || format('api_changes_{0}', inputs.platform) }}
     
-    - uses: actions/checkout@v7
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       with:
         repository: "Adyen/adyen-swift-public-api-diff"
         ref: ${{ env.ACTION_REF }}
@@ -42,7 +42,7 @@ runs:
 
     - name: 🛻 Restore Binary
       id: cache-restore
-      uses: actions/cache/restore@v6
+      uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
       with:
         path: ${{ env.BINARY_PATH }}
         key: build-cache-${{ runner.os }}-${{ env.ACTION_SHA }}
@@ -66,7 +66,7 @@ runs:
 
     - name: 💾 Save Binary
       if: steps.cache-restore.outputs.cache-hit != 'true'
-      uses: actions/cache/save@v6
+      uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
       with:
         path: ${{ env.BINARY_PATH }}
         key: build-cache-${{ runner.os }}-${{ env.ACTION_SHA }}
@@ -100,7 +100,7 @@ runs:
       # once the tool is merged the base repo rights apply and the script can comment on PRs as expected.
     - if: ${{ github.event.pull_request.base.ref != '' && env.HEAD_GITHUB_REPO == env.BASE_GITHUB_REPO }}
       name: 📝 Comment on PR
-      uses: thollander/actions-comment-pull-request@v3
+      uses: thollander/actions-comment-pull-request@24bffb9b452ba05a4f3f77933840a6a841d1b32b # v3
       with:
         file-path: "${{ github.workspace }}/api_comparison.md"
         comment-tag: ${{ env.COMMENT_TAG }}

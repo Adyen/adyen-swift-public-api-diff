@@ -32,11 +32,21 @@ enum AvailabilityChange {
     static func describe(old: [String], new: [String]) -> [String]? {
         guard let old = platforms(old), let new = platforms(new) else { return nil }
 
-        var added = [String](), changed = [String](), unavailable = [String](), noLongerUnavailable = [String]()
-        var undeclared = [String](), deprecated = [String: [String]](), undeprecated = [String]()
-        var deprecationChanged = [String](), messageChanged = [String]()
-        var obsoleted = [String](), unobsoleted = [String](), obsoletionChanged = [String]()
-        var noasync = [String](), asyncAvailable = [String](), asyncMessageChanged = [String]()
+        var added = [String]()
+        var changed = [String]()
+        var unavailable = [String]()
+        var noLongerUnavailable = [String]()
+        var undeclared = [String]()
+        var deprecated = [String: [String]]()
+        var undeprecated = [String]()
+        var deprecationChanged = [String]()
+        var messageChanged = [String]()
+        var obsoleted = [String]()
+        var unobsoleted = [String]()
+        var obsoletionChanged = [String]()
+        var noasync = [String]()
+        var asyncAvailable = [String]()
+        var asyncMessageChanged = [String]()
 
         for platform in sortedPlatforms(Set(old.keys).union(new.keys)) {
             let before = old[platform] ?? Platform()

@@ -268,7 +268,13 @@ struct SwiftPackageFileAnalyzerTests {
                 ],
                 toolsVersion: "1.0"
             )
-            return String(data: try! JSONEncoder().encode(packageDescription), encoding: .utf8)!
+            guard let data = try? JSONEncoder().encode(packageDescription),
+                  let json = String(data: data, encoding: .utf8)
+            else {
+                Issue.record("Failed to encode the package description")
+                return ""
+            }
+            return json
         }
 
         let projectAnalyzer = SwiftPackageFileAnalyzer(fileHandler: fileHandler, shell: shell, logger: nil)

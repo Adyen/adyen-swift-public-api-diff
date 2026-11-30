@@ -216,7 +216,7 @@ class SwiftInterfaceParser: SyntaxVisitor, SwiftInterfaceParsing {
 
     // MARK: - Macro
 
-    override open func visit(_ node: MacroDeclSyntax) -> SyntaxVisitorContinueKind {
+    override open func visit(_: MacroDeclSyntax) -> SyntaxVisitorContinueKind {
         startScope()
     }
 
