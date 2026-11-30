@@ -22,7 +22,7 @@ The tool parses `.swiftinterface` files using [`SwiftSyntax`](https://github.com
 <details>
 <summary>Check or select your Swift toolchain</summary>
 
-The pinned `swift-testing` dependency requires Swift 6.3, even though this package's manifest declares Swift tools version 5.9. Check the selected toolchain before building:
+The package manifest and pinned `swift-testing` dependency require Swift 6.3. Check the selected toolchain before building:
 
 ```bash
 xcodebuild -version

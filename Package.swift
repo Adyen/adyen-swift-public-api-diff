@@ -1,4 +1,4 @@
-// swift-tools-version: 5.9
+// swift-tools-version: 6.3
 // The swift-tools-version declares the minimum version of Swift required to build this package.
 
 //
@@ -174,5 +174,6 @@ let package = Package(
                 .enableExperimentalFeature("TestingMacros")
             ]
         )
-    ]
+    ],
+    swiftLanguageModes: [.v5]
 )
