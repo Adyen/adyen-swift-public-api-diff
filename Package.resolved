@@ -41,8 +41,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/apple/swift-testing",
       "state" : {
-        "revision" : "288a2328ff846444543d58054a9dec00b1a91efc",
-        "version" : "6.4.2"
+        "revision" : "e8fb4ac7ece3c3ec57adf70afacbb9ee811290dc",
+        "version" : "6.4.4"
       }
     },
     {
