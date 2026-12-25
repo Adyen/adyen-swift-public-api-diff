@@ -40,7 +40,7 @@ struct SwiftInterfaceChangeConsolidator: SwiftInterfaceChangeConsolidating {
     /// as they share the same comparison features but might not be an actual change but a genuine addition.
     ///
     /// We try to prevent these false matches by first trying to find a matching the `diffableName` (e.g. function signature)
-    /// and only then trying to find a match by matching based on the `consoldiatableName` (e.g. function name)
+    /// and only then trying to find a match by matching based on the `consolidatableName` (e.g. function name)
     ///
     /// False positives are acceptable for now but might be improved in the future (e.g. calculating a matching-percentage)
     func consolidate(_ changes: [IndependentSwiftInterfaceChange]) -> [Change] {
@@ -163,7 +163,7 @@ extension IndependentSwiftInterfaceChange {
     }
 
     /// Checks whether or not 2 changes can be diffed based on their elements `consolidatableName`, `declKind` and `parentPath`.
-    /// It also checks if the `changeType` is different to not compare 2 additions/removals with eachother.
+    /// It also checks if the `changeType` is different to not compare 2 additions/removals with each other.
     ///
     /// If the `consolidatableName`, `type`, `parentPath` of the element is the same we can assume that it's the same element but altered.
     /// We're using the `name` and not the `printedName` is intended to be used to figure out if an addition & removal is actually a change.
@@ -177,7 +177,7 @@ extension IndependentSwiftInterfaceChange {
         element.consolidatableName == otherChange.element.consolidatableName &&
             type(of: element) == type(of: otherChange.element) &&
             element.parentPath == otherChange.element.parentPath &&
-            changeType.name != otherChange.changeType.name // We only want to match independent changes that are hava a different changeType
+            changeType.name != otherChange.changeType.name // We only want to match independent changes that have a different changeType
     }
 }
 
