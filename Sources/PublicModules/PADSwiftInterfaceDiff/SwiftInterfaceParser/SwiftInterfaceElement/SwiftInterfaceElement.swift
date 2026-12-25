@@ -34,7 +34,7 @@ protocol SwiftInterfaceElement: CustomStringConvertible, AnyObject {
     /// The full description of the element (without children)
     func description(incl tokens: Set<SwiftInterfaceElementDescriptionToken>) -> String
 
-    /// The cildren of the element (e.g. properties/functions of a struct/class/...)
+    /// The children of the element (e.g. properties/functions of a struct/class/...)
     var children: [any SwiftInterfaceElement] { get }
 
     /// A reduced signature of the element to be used to find 2 versions of the same element in a diff
@@ -78,7 +78,7 @@ extension SwiftInterfaceElement {
 
     /// The path to the parent based on the `pathComponentName`
     ///
-    /// The path does not including the own `pathComponentName`
+    /// The path does not include its own `pathComponentName`
     ///
     /// - Important: `SwiftInterfaceExtension`'s parentPath is always the `extendedType`
     /// of the element to group them under the extended element
